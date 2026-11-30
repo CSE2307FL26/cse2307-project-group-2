@@ -82,4 +82,29 @@ public class BankTest {
         Bank bank = Bank.load(folder.resolve("missing.json").toString());
         assertEquals(0, bank.getNumberOfCustomers());
     }
+
+    @Test
+    public void testCollectFees() {
+        Bank bank = new Bank();
+        Customer customer = bank.addCustomer("Alex");
+        customer.createAccount().deposit(100.0);
+
+        bank.collectFees(customer, 0, 10.0);
+
+        assertEquals(90.0, customer.getAccount(0).getBalance(), 0.01);
+    }
+
+    @Test 
+    public void testCollectFeesNonExistingAccount() {
+        Bank bank = new Bank();
+        Customer customer = bank.addCustomer("Alex");
+        customer.createAccount().deposit(100.0);
+
+        try {
+            bank.collectFees(customer, 1, 10.0);
+            fail("Expected IndexOutOfBoundsException to be thrown");
+        } catch (IndexOutOfBoundsException e) {
+            // Test passes
+        }
+    }
 }
