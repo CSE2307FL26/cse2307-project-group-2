@@ -107,4 +107,43 @@ public class BankTest {
             // Test passes
         }
     }
+
+    @Test
+    public void testAddInterestPayment() {
+        Bank bank = new Bank();
+        Customer customer = bank.addCustomer("Alex");
+        customer.createAccount().deposit(100.0);
+
+        bank.addInterestPayment(customer, 0, 0.05); // 5% interest
+
+        assertEquals(105.0, customer.getAccount(0).getBalance(), 0.01);
+    }
+
+    @Test 
+    public void testAddInterestPaymentNonExistingAccount() {
+        Bank bank = new Bank();
+        Customer customer = bank.addCustomer("Alex");
+        customer.createAccount().deposit(100.0);
+
+        try {
+            bank.addInterestPayment(customer, 1, 0.05);
+            fail("Expected IndexOutOfBoundsException to be thrown");
+        } catch (IndexOutOfBoundsException e) {
+            // Test passes
+        }
+    }
+
+    @Test 
+    public void testAddNegativeInterestPayment() {
+        Bank bank = new Bank();
+        Customer customer = bank.addCustomer("Alex");
+        customer.createAccount().deposit(100.0);
+
+        try {
+            bank.addInterestPayment(customer, 0, -0.05);
+            fail("Expected IllegalArgumentException to be thrown");
+        } catch (IllegalArgumentException e) {
+            // Test passes
+        }
+    }
 }

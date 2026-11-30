@@ -52,4 +52,16 @@ public class Bank {
         }
         customer.getAccount(accountNumber).withdraw(amount);
     }
+
+    public void addInterestPayment(Customer customer, int accountNumber, double percentage) {
+        if (customer == null) {
+            throw new IllegalArgumentException("Customer cannot be null");
+        }
+        if (percentage < 0) {
+            throw new IllegalArgumentException("Interest percentage cannot be negative");
+        }
+        BankAccount account = customer.getAccount(accountNumber);
+        double interest = account.getBalance() * percentage;
+        customer.getAccount(accountNumber).deposit(interest);
+    }
 }
