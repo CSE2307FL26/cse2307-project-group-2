@@ -45,4 +45,11 @@ public class Bank {
             return new Bank();
         }
     }
+
+    public void collectFees(Customer customer, int accountNumber, double amount) {
+        if (customer == null) {
+            throw new IllegalArgumentException("Customer cannot be null");
+        }
+        customer.getAccount(accountNumber).withdraw(amount);
+    }
 }
