@@ -146,4 +146,15 @@ public class BankTest {
             // Test passes
         }
     }
+
+    @Test
+    public void testAddInterestPaymentToEmptyAccount() {
+        Bank bank = new Bank();
+        Customer customer = bank.addCustomer("Alex");
+        customer.createAccount();
+
+        bank.addInterestPayment(customer, 0, 0.05);
+
+        assertEquals(0, customer.getAccount(0).getBalance(), 0.01);
+    }
 }

@@ -5,8 +5,8 @@ import java.util.Scanner;
 
 public class MainMenu {
 
-    private static final int EXIT_SELECTION = 10;
-	private static final int MAX_SELECTION = 10;
+    private static final int EXIT_SELECTION = 12;
+	private static final int MAX_SELECTION = 12;
     private static final String SAVE_FILE = "bank.json";
 
 	private BankAccount userAccount;
@@ -36,7 +36,9 @@ public class MainMenu {
         System.out.println("7. Close this account");
         System.out.println("8. Transfer to another account");
         System.out.println("9. View all customers and balances (administrator)"); 
-        System.out.println("10. Exit the app");
+        System.out.println("10. Collect a fee from an account (administrator)");
+        System.out.println("11. Add interest to an account (administrator)");
+        System.out.println("12. Exit the app");
 
     }
 
@@ -82,6 +84,12 @@ public class MainMenu {
             case 9: 
                 viewAllCustomers(); 
                 break; 
+            case 10:
+                collectFee();
+                break;
+            case 11:
+                addInterest();
+                break;
         }
     }
 
@@ -127,6 +135,27 @@ public class MainMenu {
             System.out.println(owner.getName() + ":"); 
             viewBalances(owner);
         }
+    }
+
+    public Customer chooseCustomer() {
+        for (int i = 0; i < bank.getNumberOfCustomers(); i++) {
+            System.out.println("Customer " + (i + 1) + ": " + bank.getCustomer(i).getName());
+        }
+        return bank.getCustomer(getUserSelection(bank.getNumberOfCustomers()) - 1);
+    }
+
+    public void collectFee() {
+        Customer owner = chooseCustomer();
+        viewBalances(owner);
+        int accountNumber = getUserSelection(owner.getNumberOfAccounts());
+        bank.collectFees(owner, accountNumber - 1, readAmount("How much is the fee: "));
+    }
+
+    public void addInterest() {
+        Customer owner = chooseCustomer();
+        viewBalances(owner);
+        int accountNumber = getUserSelection(owner.getNumberOfAccounts());
+        bank.addInterestPayment(owner, accountNumber - 1, readAmount("Interest rate in percent: ") / 100);
     }
 
     public void openAccount() {
