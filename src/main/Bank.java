@@ -62,6 +62,8 @@ public class Bank {
         }
         BankAccount account = customer.getAccount(accountNumber);
         double interest = account.getBalance() * percentage;
-        customer.getAccount(accountNumber).deposit(interest);
+        if (interest > 0) {
+            account.deposit(interest);
+        }
     }
 }
