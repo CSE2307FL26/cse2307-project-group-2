@@ -21,19 +21,19 @@
 11. A bank customer should be able to log in with their username and password and see only their own accounts. (Lucas)
 12. A bank administrator should be able to view a list of all customers and the balance of each of their accounts. (Eric)
 13. A bank customer should be able to close the app and still have all of their accounts, balances, and transaction history the next time they open it. (Eric)
-14. A bank administrator should be able to log in with a separate administrator account so that only administrators can see every customer's accounts. 
-15. A bank customer should be able to see the date and time of each transaction in their transaction history. 
-16. A bank customer should be able to see fees and interest payments labeled as "Fee" and "Interest" in their transaction history. 
-17. A bank administrator should be able to add interest to every open account at once.
-18. A bank customer should be able to see their new balance right after every deposit or withdrawal. 
-19. A bank customer should be able to give each of their accounts a name, like "Savings". 
+14. A bank administrator should be able to log in with a separate administrator account so that only administrators can see every customer's accounts. (Eric)
+15. A bank customer should be able to see the date and time of each transaction in their transaction history. (Eric)
+16. A bank customer should be able to see fees and interest payments labeled as "Fee" and "Interest" in their transaction history. (Alex)
+17. A bank administrator should be able to add interest to every open account at once. (Alex)
+18. A bank customer should be able to see their new balance right after every deposit or withdrawal. (Lucas)
+19. A bank customer should be able to give each of their accounts a name, like "Savings". (Lucas)
 
 ## What user stories were completed this iteration?
 
 * Story 8: Collect fees from an account (Alex)
 * Story 9: Add an interest payment to an account (Alex)
-* Story 10: A bank customer should be able to create a user profile with a username and password. (Lucas)
-* Story 11: A bank customer should be able to log in with their username and password and see only their own accounts. (Lucas)
+* Story 10: A bank customer should be able to create a user profile with a username and password (Lucas)
+* Story 11: A bank customer should be able to log in with their username and password and see only their own accounts (Lucas)
 * Story 12: Administrator can view all customers and their account balances (Eric)
 * Story 13: Accounts, balances and transaction history are saved after closing the app (Eric)
 
@@ -48,12 +48,12 @@
 
 ## What user stories do you intend to complete next iteration?
 
-14. A bank administrator should be able to log in with a separate administrator account so that only administrators can see every customer's accounts. 
-15. A bank customer should be able to see the date and time of each transaction in their transaction history. 
-16. A bank customer should be able to see fees and interest payments labeled as "Fee" and "Interest" in their transaction history. 
-17. A bank administrator should be able to add interest to every open account at once.
-18. A bank customer should be able to see their new balance right after every deposit or withdrawal. 
-19. A bank customer should be able to give each of their accounts a name, like "Savings". 
+14. A bank administrator should be able to log in with a separate administrator account so that only administrators can see every customer's accounts. (Eric)
+15. A bank customer should be able to see the date and time of each transaction in their transaction history. (Eric)
+16. A bank customer should be able to see fees and interest payments labeled as "Fee" and "Interest" in their transaction history. (Alex)
+17. A bank administrator should be able to add interest to every open account at once. (Alex)
+18. A bank customer should be able to see their new balance right after every deposit or withdrawal. (Lucas)
+19. A bank customer should be able to give each of their accounts a name, like "Savings". (Lucas)
 
 ## Is there anything that you implemented but doesn't currently work?
 
