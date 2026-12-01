@@ -4,6 +4,7 @@ import main.Bank;
 import main.Customer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -156,5 +157,20 @@ public class BankTest {
         bank.addInterestPayment(customer, 0, 0.05);
 
         assertEquals(0, customer.getAccount(0).getBalance(), 0.01);
+    }
+
+    @Test
+    public void testLoginFindsCustomerWithCorrectPassword() {
+        Bank bank = new Bank();
+        Customer lucas = bank.addCustomer("Lucas", "password1");
+        lucas.createAccount().deposit(50);
+        bank.addCustomer("Eric", "password2").createAccount().deposit(100);
+
+        Customer loggedIn = bank.findCustomer("Lucas", "password1");
+
+        assertSame(lucas, loggedIn);
+        assertEquals(1, loggedIn.getNumberOfAccounts());
+        assertEquals(50, loggedIn.getAccount(0).getBalance(), 0.01);
+        assertNull(bank.findCustomer("Lucas", "test"));
     }
 }

@@ -5,8 +5,8 @@ import java.util.Scanner;
 
 public class MainMenu {
 
-    private static final int EXIT_SELECTION = 13;
-	private static final int MAX_SELECTION = 13;
+    private static final int EXIT_SELECTION = 14;
+	private static final int MAX_SELECTION = 14;
     private static final String SAVE_FILE = "bank.json";
 
 	private BankAccount userAccount;
@@ -39,7 +39,8 @@ public class MainMenu {
         System.out.println("10. Collect a fee from an account (administrator)");
         System.out.println("11. Add interest to an account (administrator)");
         System.out.println("12. Create a user profile");
-        System.out.println("13. Exit the app");
+        System.out.println("13. Log in");
+        System.out.println("14. Exit the app");
 
     }
 
@@ -93,6 +94,9 @@ public class MainMenu {
                 break;
             case 12:
                 createProfile();
+                break;
+            case 13:
+                login();
                 break;
         }
     }
@@ -205,6 +209,23 @@ public class MainMenu {
         customer = bank.addCustomer(username, password);
         userAccount = customer.createAccount();
         System.out.println("Profile created for " + username + ".");
+    }
+
+    public void login() {
+        System.out.print("Enter a username: ");
+        String username = keyboardInput.next();
+        System.out.print("Enter a password: ");
+        String password = keyboardInput.next();
+        Customer match = bank.findCustomer(username, password);
+        if (match == null) {
+            System.out.println("Incorrect username or password.");
+            return;
+        }
+        customer = match;
+        userAccount = customer.getAccount(0);
+        System.out.println("Logged in as " + username + ".");
+        System.out.println("Your accounts:");
+        viewBalances();
     }
 
     public void saveBank() {
