@@ -1,11 +1,15 @@
 package main;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public class BankAccount {
 
+    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    
     private double balance;
     private boolean isClosed;
     private final List<String> transactionHistory;
@@ -22,11 +26,16 @@ public class BankAccount {
         }
     }
 
+    private void recordTransaction(String description) {
+        String time = LocalDateTime.now().format(TIME_FORMAT);
+        this.transactionHistory.add(time + " " + description);
+    }
+
     public void deposit(double amount) {
         requireOpen();
         if(amount > 0) {
             this.balance += amount;
-            this.transactionHistory.add("Deposit: " + amount);
+            recordTransaction("Deposit: " + amount);
         } else {
             throw new IllegalArgumentException();
         }
@@ -50,7 +59,7 @@ public class BankAccount {
         requireOpen();
         if(amount > 0 && amount <= this.balance) {
             this.balance -= amount;
-            this.transactionHistory.add("Withdraw: " + amount);
+            recordTransaction("Withdraw: " + amount);
         } else {
             throw new IllegalArgumentException();
         }
