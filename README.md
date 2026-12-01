@@ -32,6 +32,8 @@
 
 * Story 8: Collect fees from an account (Alex)
 * Story 9: Add an interest payment to an account (Alex)
+* Story 10: A bank customer should be able to create a user profile with a username and password. (Lucas)
+* Story 11: A bank customer should be able to log in with their username and password and see only their own accounts. (Lucas)
 * Story 12: Administrator can view all customers and their account balances (Eric)
 * Story 13: Accounts, balances and transaction history are saved after closing the app (Eric)
 
