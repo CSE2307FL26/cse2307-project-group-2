@@ -74,7 +74,7 @@ public class BankTest {
 
         assertEquals("Eric", loaded.getName());
         assertEquals(50, loaded.getAccount(0).getBalance(), 0.01);
-        assertEquals("Deposit: 50.0", loaded.getAccount(0).getTransactionHistory().get(0));
+        assertEquals(eric.getAccount(0).getTransactionHistory(), loaded.getAccount(0).getTransactionHistory());
         assertTrue(loaded.getAccount(1).getIsClosed());
     }
 

@@ -150,8 +150,17 @@ public class BankAccountTest {
 
         List<String> history = testAccount.getTransactionHistory();
         assertEquals(2, history.size());
-        assertEquals("Deposit: 100.0", history.get(0));
-        assertEquals("Withdraw: 40.0", history.get(1));
+        assertTrue(history.get(0).endsWith("Deposit: 100.0"));
+        assertTrue(history.get(1).endsWith("Withdraw: 40.0"));
+    }
+
+    @Test
+    public void testTransactionHistoryShowsDateAndTime() {
+        BankAccount testAccount = new BankAccount();
+        testAccount.deposit(100);
+
+        String entry = testAccount.getTransactionHistory().get(0);
+        assertTrue(entry.matches("\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} Deposit: 100.0"));
     }
 
     @Test
@@ -165,7 +174,7 @@ public class BankAccountTest {
             // expected
         }
         assertEquals(1, testAccount.getTransactionHistory().size());
-        assertEquals("Deposit: 50.0", testAccount.getTransactionHistory().get(0));
+        assertTrue(testAccount.getTransactionHistory().get(0).endsWith("Deposit: 50.0"));
     }
 
     @Test
