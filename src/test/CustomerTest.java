@@ -40,4 +40,12 @@ public class CustomerTest {
         assertEquals(50, firstCustomer.getAccount(0).getBalance(), 0.01);
         assertEquals(100, secondCustomer.getAccount(0).getBalance(), 0.01);
     }
+
+    @Test
+    public void testCreateProfileWithUsernameAndPassword() {
+        Customer customer = new Customer("Lucas", "password");
+
+        assertEquals("Lucas", customer.getName());
+        assertEquals("password", customer.getPassword());
+    }
 }
