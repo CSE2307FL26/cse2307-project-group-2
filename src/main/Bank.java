@@ -41,7 +41,7 @@ public class Bank {
     public Customer findCustomer(String username, String password) {
         for (int i = 0; i < customers.size(); i++) {
             Customer customer = customers.get(i);
-            if (customer.getName().equals(username) && customer.getPassword().equals(password)) {
+            if (customer.getName().equals(username) && password.equals(customer.getPassword())) {
                 return customer;
             }
         }
