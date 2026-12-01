@@ -38,6 +38,16 @@ public class Bank {
         return customers.get(index); 
     }
 
+    public Customer findCustomer(String username, String password) {
+        for (int i = 0; i < customers.size(); i++) {
+            Customer customer = customers.get(i);
+            if (customer.getName().equals(username) && customer.getPassword().equals(password)) {
+                return customer;
+            }
+        }
+        return null;
+    }
+
     public void save(String fileName) throws IOException {
         Files.writeString(Path.of(fileName), GSON.toJson(this));
     }
