@@ -1,19 +1,26 @@
 package main;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class MainMenu {
 
-    private static final int EXIT_SELECTION = 9;
-	private static final int MAX_SELECTION = 9;
+    private static final int EXIT_SELECTION = 14;
+	private static final int MAX_SELECTION = 14;
+    private static final String SAVE_FILE = "bank.json";
 
 	private BankAccount userAccount;
+    private Bank bank; 
     private Customer customer;
     private Scanner keyboardInput;
 
     public MainMenu() {
-        this.customer = new Customer("Customer");
-        this.userAccount = customer.createAccount();
+        this.bank = Bank.load(SAVE_FILE);
+        if (bank.getNumberOfCustomers() == 0) {
+            bank.addCustomer("Customer").createAccount();
+        }
+        this.customer = bank.getCustomer(0);
+        this.userAccount = customer.getAccount(0);
         this.keyboardInput = new Scanner(System.in);
     }
 
@@ -28,7 +35,12 @@ public class MainMenu {
         System.out.println("6. Switch accounts");
         System.out.println("7. Close this account");
         System.out.println("8. Transfer to another account");
-        System.out.println("9. Exit the app");
+        System.out.println("9. View all customers and balances (administrator)"); 
+        System.out.println("10. Collect a fee from an account (administrator)");
+        System.out.println("11. Add interest to an account (administrator)");
+        System.out.println("12. Create a user profile");
+        System.out.println("13. Log in");
+        System.out.println("14. Exit the app");
 
     }
 
@@ -71,6 +83,21 @@ public class MainMenu {
             case 8:
                 transferMoney();
                 break;
+            case 9: 
+                viewAllCustomers(); 
+                break; 
+            case 10:
+                collectFee();
+                break;
+            case 11:
+                addInterest();
+                break;
+            case 12:
+                createProfile();
+                break;
+            case 13:
+                login();
+                break;
         }
     }
 
@@ -96,14 +123,47 @@ public class MainMenu {
     }
 
     public void viewBalances() {
-        for (int i = 0; i < customer.getNumberOfAccounts(); i++) {
-            BankAccount account = customer.getAccount(i);
+        viewBalances(customer); 
+    }
+
+    public void viewBalances(Customer owner) {
+        for (int i = 0; i < owner.getNumberOfAccounts(); i++) {
+            BankAccount account = owner.getAccount(i);
             if (account.getIsClosed()) {
                 System.out.println("Account " + (i + 1) + ": closed");
             } else {
                 System.out.println("Account " + (i + 1) + ": $" + account.getBalance());
             }
         }
+    }
+
+    public void viewAllCustomers() {
+        for (int i = 0; i < bank.getNumberOfCustomers(); i++) {
+            Customer owner = bank.getCustomer(i); 
+            System.out.println(owner.getName() + ":"); 
+            viewBalances(owner);
+        }
+    }
+
+    public Customer chooseCustomer() {
+        for (int i = 0; i < bank.getNumberOfCustomers(); i++) {
+            System.out.println("Customer " + (i + 1) + ": " + bank.getCustomer(i).getName());
+        }
+        return bank.getCustomer(getUserSelection(bank.getNumberOfCustomers()) - 1);
+    }
+
+    public void collectFee() {
+        Customer owner = chooseCustomer();
+        viewBalances(owner);
+        int accountNumber = getUserSelection(owner.getNumberOfAccounts());
+        bank.collectFees(owner, accountNumber - 1, readAmount("How much is the fee: "));
+    }
+
+    public void addInterest() {
+        Customer owner = chooseCustomer();
+        viewBalances(owner);
+        int accountNumber = getUserSelection(owner.getNumberOfAccounts());
+        bank.addInterestPayment(owner, accountNumber - 1, readAmount("Interest rate in percent: ") / 100);
     }
 
     public void openAccount() {
@@ -135,6 +195,47 @@ public class MainMenu {
         }
     }
 
+    public void createProfile() {
+        System.out.print("Enter a username: ");
+        String username = keyboardInput.next();
+        for (int i = 0; i < bank.getNumberOfCustomers(); i++) {
+            if (bank.getCustomer(i).getName().equals(username)) {
+                System.out.println("That username is already taken.");
+                return;
+            }
+        }
+        System.out.print("Enter a password: ");
+        String password = keyboardInput.next();
+        customer = bank.addCustomer(username, password);
+        userAccount = customer.createAccount();
+        System.out.println("Profile created for " + username + ".");
+    }
+
+    public void login() {
+        System.out.print("Enter a username: ");
+        String username = keyboardInput.next();
+        System.out.print("Enter a password: ");
+        String password = keyboardInput.next();
+        Customer match = bank.findCustomer(username, password);
+        if (match == null) {
+            System.out.println("Incorrect username or password.");
+            return;
+        }
+        customer = match;
+        userAccount = customer.getAccount(0);
+        System.out.println("Logged in as " + username + ".");
+        System.out.println("Your accounts:");
+        viewBalances();
+    }
+
+    public void saveBank() {
+        try {
+            bank.save(SAVE_FILE);
+        } catch (IOException e) {
+            System.out.println("Could not save your accounts.");
+        }
+    }
+
     public void run() {
         int selection = -1;
         while(selection != EXIT_SELECTION) {
@@ -147,6 +248,7 @@ public class MainMenu {
             } catch (IllegalArgumentException e) {
                 System.out.println("You don't have enough money in this account.");
             }
+            saveBank(); 
         }
     }
 

@@ -5,15 +5,27 @@ import java.util.List;
 
 public class Customer {
     private String name;
+    private String password;
     private List<BankAccount> accounts;
 
     public Customer(String name) {
         this.name = name;
+        this.password = "";
+        this.accounts = new ArrayList<>();
+    }
+
+    public Customer(String name, String password) {
+        this.name = name;
+        this.password = password;
         this.accounts = new ArrayList<>();
     }
 
     public String getName() {
         return name;
+    }
+
+    public String getPassword() {
+        return password;
     }
 
     public BankAccount createAccount() {
