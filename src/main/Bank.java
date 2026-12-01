@@ -18,7 +18,11 @@ public class Bank {
     }
 
     public Customer addCustomer(String name) {
-        Customer customer = new Customer(name); 
+        return addCustomer(name, "");
+    }
+
+    public Customer addCustomer(String name, String password) {
+        Customer customer = new Customer(name, password); 
         customers.add(customer); 
         return customer; 
     }

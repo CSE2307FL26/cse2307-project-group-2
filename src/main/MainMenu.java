@@ -5,8 +5,8 @@ import java.util.Scanner;
 
 public class MainMenu {
 
-    private static final int EXIT_SELECTION = 12;
-	private static final int MAX_SELECTION = 12;
+    private static final int EXIT_SELECTION = 13;
+	private static final int MAX_SELECTION = 13;
     private static final String SAVE_FILE = "bank.json";
 
 	private BankAccount userAccount;
@@ -38,7 +38,8 @@ public class MainMenu {
         System.out.println("9. View all customers and balances (administrator)"); 
         System.out.println("10. Collect a fee from an account (administrator)");
         System.out.println("11. Add interest to an account (administrator)");
-        System.out.println("12. Exit the app");
+        System.out.println("12. Create a user profile");
+        System.out.println("13. Exit the app");
 
     }
 
@@ -89,6 +90,9 @@ public class MainMenu {
                 break;
             case 11:
                 addInterest();
+                break;
+            case 12:
+                createProfile();
                 break;
         }
     }
@@ -185,6 +189,22 @@ public class MainMenu {
         for (String entry : userAccount.getTransactionHistory()) {
             System.out.println(entry);
         }
+    }
+
+    public void createProfile() {
+        System.out.print("Enter a username: ");
+        String username = keyboardInput.next();
+        for (int i = 0; i < bank.getNumberOfCustomers(); i++) {
+            if (bank.getCustomer(i).getName().equals(username)) {
+                System.out.println("That username is already taken.");
+                return;
+            }
+        }
+        System.out.print("Enter a password: ");
+        String password = keyboardInput.next();
+        customer = bank.addCustomer(username, password);
+        userAccount = customer.createAccount();
+        System.out.println("Profile created for " + username + ".");
     }
 
     public void saveBank() {
