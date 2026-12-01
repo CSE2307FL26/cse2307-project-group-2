@@ -13,6 +13,7 @@ public class MainMenu {
     private Bank bank; 
     private Customer customer;
     private Scanner keyboardInput;
+    private boolean isAdministrator;
 
     public MainMenu() {
         this.bank = Bank.load(SAVE_FILE);
@@ -58,6 +59,10 @@ public class MainMenu {
     }
 
     public void processInput(int selection) {
+        if (selection >= 9 && selection <= 11 && !isAdministrator) {
+            System.out.println("Only an administrator can do this. Log in as the administrator first.");
+            return;
+        }
         switch (selection) {
             case 1:
                 performDeposit();
@@ -206,6 +211,7 @@ public class MainMenu {
         }
         System.out.print("Enter a password: ");
         String password = keyboardInput.next();
+        isAdministrator = false;
         customer = bank.addCustomer(username, password);
         userAccount = customer.createAccount();
         System.out.println("Profile created for " + username + ".");
@@ -216,11 +222,17 @@ public class MainMenu {
         String username = keyboardInput.next();
         System.out.print("Enter a password: ");
         String password = keyboardInput.next();
+        if (bank.isAdministrator(username, password)) {
+            isAdministrator = true;
+            System.out.println("Logged in as administrator.");
+            return;
+        }
         Customer match = bank.findCustomer(username, password);
         if (match == null) {
             System.out.println("Incorrect username or password.");
             return;
         }
+        isAdministrator = false;
         customer = match;
         userAccount = customer.getAccount(0);
         System.out.println("Logged in as " + username + ".");

@@ -12,6 +12,8 @@ import java.util.List;
 public class Bank {
     private List<Customer> customers; 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final String ADMIN_USERNAME = "admin";
+    private static final String ADMIN_PASSWORD = "admin123";
 
     public Bank() {
         this.customers = new ArrayList<>(); 
@@ -46,6 +48,10 @@ public class Bank {
             }
         }
         return null;
+    }
+
+    public boolean isAdministrator(String username, String password) {
+        return ADMIN_USERNAME.equals(username) && ADMIN_PASSWORD.equals(password);
     }
 
     public void save(String fileName) throws IOException {
