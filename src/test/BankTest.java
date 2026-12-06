@@ -42,9 +42,9 @@ public class BankTest {
         Customer eric = bank.getCustomer(0);
         Customer alex = bank.getCustomer(1);
 
-        eric.createAccount().deposit(50);
-        eric.createAccount().deposit(75);
-        alex.createAccount().deposit(100);
+        eric.createAccount().deposit(50, "Deposit");
+        eric.createAccount().deposit(75, "Deposit");
+        alex.createAccount().deposit(100, "Deposit");
 
         assertEquals(50, eric.getAccount(0).getBalance(), 0.01);
         assertEquals(75, eric.getAccount(1).getBalance(), 0.01);
@@ -67,7 +67,7 @@ public class BankTest {
         String fileName = folder.resolve("bank.json").toString();
         Bank bank = new Bank();
         Customer eric = bank.addCustomer("Eric");
-        eric.createAccount().deposit(50);
+        eric.createAccount().deposit(50, "Deposit");
         eric.createAccount().closeAccount();
         bank.save(fileName);
 
@@ -89,7 +89,7 @@ public class BankTest {
     public void testCollectFees() {
         Bank bank = new Bank();
         Customer customer = bank.addCustomer("Alex");
-        customer.createAccount().deposit(100.0);
+        customer.createAccount().deposit(100.0, "Deposit");
 
         bank.collectFees(customer, 0, 10.0);
 
@@ -100,7 +100,7 @@ public class BankTest {
     public void testCollectFeesNonExistingAccount() {
         Bank bank = new Bank();
         Customer customer = bank.addCustomer("Alex");
-        customer.createAccount().deposit(100.0);
+        customer.createAccount().deposit(100.0, "Deposit");
 
         try {
             bank.collectFees(customer, 1, 10.0);
@@ -114,18 +114,19 @@ public class BankTest {
     public void testAddInterestPayment() {
         Bank bank = new Bank();
         Customer customer = bank.addCustomer("Alex");
-        customer.createAccount().deposit(100.0);
+        customer.createAccount().deposit(100.0, "Deposit");
 
         bank.addInterestPayment(customer, 0, 0.05); // 5% interest
 
         assertEquals(105.0, customer.getAccount(0).getBalance(), 0.01);
+        assertTrue(customer.getAccount(0).getTransactionHistory().get(1).endsWith("Interest: 5.0"));
     }
 
     @Test 
     public void testAddInterestPaymentNonExistingAccount() {
         Bank bank = new Bank();
         Customer customer = bank.addCustomer("Alex");
-        customer.createAccount().deposit(100.0);
+        customer.createAccount().deposit(100.0, "Deposit");
 
         try {
             bank.addInterestPayment(customer, 1, 0.05);
@@ -139,7 +140,7 @@ public class BankTest {
     public void testAddNegativeInterestPayment() {
         Bank bank = new Bank();
         Customer customer = bank.addCustomer("Alex");
-        customer.createAccount().deposit(100.0);
+        customer.createAccount().deposit(100.0, "Deposit");
 
         try {
             bank.addInterestPayment(customer, 0, -0.05);
@@ -158,14 +159,15 @@ public class BankTest {
         bank.addInterestPayment(customer, 0, 0.05);
 
         assertEquals(0, customer.getAccount(0).getBalance(), 0.01);
+        assertTrue(customer.getAccount(0).getTransactionHistory().isEmpty());
     }
 
     @Test
     public void testLoginFindsCustomerWithCorrectPassword() {
         Bank bank = new Bank();
         Customer lucas = bank.addCustomer("Lucas", "password1");
-        lucas.createAccount().deposit(50);
-        bank.addCustomer("Eric", "password2").createAccount().deposit(100);
+        lucas.createAccount().deposit(50, "Deposit");
+        bank.addCustomer("Eric", "password2").createAccount().deposit(100, "Deposit");
 
         Customer loggedIn = bank.findCustomer("Lucas", "password1");
 

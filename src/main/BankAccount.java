@@ -31,11 +31,11 @@ public class BankAccount {
         this.transactionHistory.add(time + " " + description);
     }
 
-    public void deposit(double amount) {
+    public void deposit(double amount, String transactionType) {
         requireOpen();
         if(amount > 0) {
             this.balance += amount;
-            recordTransaction("Deposit: " + amount);
+            recordTransaction(transactionType + ": " + amount);
         } else {
             throw new IllegalArgumentException();
         }
@@ -55,11 +55,11 @@ public class BankAccount {
         return this.isClosed; 
     }
 
-    public void withdraw(double amount) {
+    public void withdraw(double amount, String transactionType) {
         requireOpen();
         if(amount > 0 && amount <= this.balance) {
             this.balance -= amount;
-            recordTransaction("Withdraw: " + amount);
+            recordTransaction(transactionType + ": " + amount);
         } else {
             throw new IllegalArgumentException();
         }
@@ -75,7 +75,7 @@ public class BankAccount {
         if (destination.getIsClosed()) {
             throw new IllegalStateException("Account is closed");
         }
-        this.withdraw(amount);
-        destination.deposit(amount);
+        this.withdraw(amount, "Customer Withdraw");
+        destination.deposit(amount, "Deposit");
     }
 }

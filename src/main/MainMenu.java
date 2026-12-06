@@ -120,11 +120,11 @@ public class MainMenu {
     }
 
     public void performDeposit() {
-        userAccount.deposit(readAmount("How much would you like to deposit: "));
+        userAccount.deposit(readAmount("How much would you like to deposit: "), "Deposit");
     }
 
     public void performWithdraw() {
-        userAccount.withdraw(readAmount("How much would you like to withdraw: "));
+        userAccount.withdraw(readAmount("How much would you like to withdraw: "), "Customer Withdraw");
     }
 
     public void viewBalances() {
