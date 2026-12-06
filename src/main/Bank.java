@@ -86,4 +86,19 @@ public class Bank {
             account.deposit(interest, "Interest");
         }
     }
+
+    public void addInterestPaymentToAllAccounts(double percentage) {
+        if (percentage < 0) {
+            throw new IllegalArgumentException("Interest percentage cannot be negative");
+        }
+        for (Customer customer : customers) {
+            for (int i = 0; i < customer.getNumberOfAccounts(); i++) {
+                BankAccount account = customer.getAccount(i);
+                double interest = account.getBalance() * percentage;
+                if (interest > 0) {
+                    account.deposit(interest, "Interest");
+                }
+            }
+        }
+    }
 }

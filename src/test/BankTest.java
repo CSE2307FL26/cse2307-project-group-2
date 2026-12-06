@@ -186,4 +186,21 @@ public class BankTest {
         assertFalse(bank.isAdministrator("admin", "wrong"));
         assertFalse(bank.isAdministrator("Eric", "password"));
     }
+
+    @Test 
+    public void testAddInterestPaymentToAllAccounts() {
+        Bank bank = new Bank();
+        Customer customer1 = bank.addCustomer("Alex");
+        customer1.createAccount().deposit(100.0, "Deposit");
+        customer1.createAccount().deposit(200.0, "Deposit");
+
+        Customer customer2 = bank.addCustomer("Eric");
+        customer2.createAccount().deposit(300.0, "Deposit");
+
+        bank.addInterestPaymentToAllAccounts(0.10); // 10% interest
+
+        assertEquals(110.0, customer1.getAccount(0).getBalance(), 0.01);
+        assertEquals(220.0, customer1.getAccount(1).getBalance(), 0.01);
+        assertEquals(330.0, customer2.getAccount(0).getBalance(), 0.01);
+    }
 }
