@@ -75,7 +75,7 @@ public class BankAccount {
         if (destination.getIsClosed()) {
             throw new IllegalStateException("Account is closed");
         }
-        this.withdraw(amount, "Transfer to " + destination);
-        destination.deposit(amount, "Transfer from " + this);
+        this.withdraw(amount, "Transfer Out");
+        destination.deposit(amount, "Transfer In");
     }
 }

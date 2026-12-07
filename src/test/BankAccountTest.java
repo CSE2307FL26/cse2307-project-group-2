@@ -108,7 +108,7 @@ public class BankAccountTest {
     public void testWithdraw() {
         BankAccount testAccount = new BankAccount();
         testAccount.deposit(100, "Deposit");
-        testAccount.withdraw(50, "Customer Withdraw");
+        testAccount.withdraw(50, "Withdraw");
         assertEquals(50, testAccount.getBalance(), 0.01);
     }
 
@@ -117,7 +117,7 @@ public class BankAccountTest {
         BankAccount testAccount = new BankAccount();
         testAccount.deposit(100, "Deposit");
         try {
-            testAccount.withdraw(150, "Customer Withdraw");
+            testAccount.withdraw(150, "Withdraw");
             fail();
         } catch (IllegalArgumentException e) {
             //do nothing, test passes
@@ -129,7 +129,7 @@ public class BankAccountTest {
         BankAccount testAccount = new BankAccount(); 
         testAccount.closeAccount(); 
         try {
-            testAccount.withdraw(150, "Customer Withdraw");
+            testAccount.withdraw(150, "Withdraw");
             fail();
         } catch (IllegalStateException e) {
             //do nothing, test passes
@@ -146,12 +146,12 @@ public class BankAccountTest {
     public void testTransactionHistoryRecordsDepositAndWithdraw() {
         BankAccount testAccount = new BankAccount();
         testAccount.deposit(100, "Deposit");
-        testAccount.withdraw(40, "Customer Withdraw");
+        testAccount.withdraw(40, "Withdraw");
 
         List<String> history = testAccount.getTransactionHistory();
         assertEquals(2, history.size());
         assertTrue(history.get(0).endsWith("Deposit: 100.0"));
-        assertTrue(history.get(1).endsWith("Customer Withdraw: 40.0"));
+        assertTrue(history.get(1).endsWith("Withdraw: 40.0"));
     }
 
     @Test
@@ -168,7 +168,7 @@ public class BankAccountTest {
         BankAccount testAccount = new BankAccount();
         testAccount.deposit(50, "Deposit");
         try {
-            testAccount.withdraw(100, "Customer Withdraw");
+            testAccount.withdraw(100, "Withdraw");
             fail();
         } catch (IllegalArgumentException e) {
             // expected
@@ -200,6 +200,8 @@ public class BankAccountTest {
 
         assertEquals(60, fromAccount.getBalance(), 0.01);
         assertEquals(60, toAccount.getBalance(), 0.01);
+        assertTrue(fromAccount.getTransactionHistory().get(1).endsWith("Transfer Out: 40.0"));
+        assertTrue(toAccount.getTransactionHistory().get(1).endsWith("Transfer In: 40.0"));
     }
     
     @Test

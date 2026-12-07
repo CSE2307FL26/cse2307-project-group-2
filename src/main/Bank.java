@@ -93,10 +93,8 @@ public class Bank {
         }
         for (Customer customer : customers) {
             for (int i = 0; i < customer.getNumberOfAccounts(); i++) {
-                BankAccount account = customer.getAccount(i);
-                double interest = account.getBalance() * percentage;
-                if (interest > 0) {
-                    account.deposit(interest, "Interest");
+                if (!customer.getAccount(i).getIsClosed()) {
+                    addInterestPayment(customer, i, percentage);
                 }
             }
         }

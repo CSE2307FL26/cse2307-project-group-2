@@ -124,7 +124,7 @@ public class MainMenu {
     }
 
     public void performWithdraw() {
-        userAccount.withdraw(readAmount("How much would you like to withdraw: "), "Customer Withdraw");
+        userAccount.withdraw(readAmount("How much would you like to withdraw: "), "Withdraw");
     }
 
     public void viewBalances() {

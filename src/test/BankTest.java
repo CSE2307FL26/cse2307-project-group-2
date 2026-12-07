@@ -94,6 +94,7 @@ public class BankTest {
         bank.collectFees(customer, 0, 10.0);
 
         assertEquals(90.0, customer.getAccount(0).getBalance(), 0.01);
+        assertTrue(customer.getAccount(0).getTransactionHistory().get(1).endsWith("Fee: 10.0"));
     }
 
     @Test 
@@ -202,5 +203,21 @@ public class BankTest {
         assertEquals(110.0, customer1.getAccount(0).getBalance(), 0.01);
         assertEquals(220.0, customer1.getAccount(1).getBalance(), 0.01);
         assertEquals(330.0, customer2.getAccount(0).getBalance(), 0.01);
+    }
+
+    @Test
+    public void testAddInterestToAllAccountsSkipsClosedAccounts() {
+        Bank bank = new Bank();
+        Customer alex = bank.addCustomer("Alex");
+        alex.createAccount().deposit(100.0, "Deposit");
+        alex.createAccount().closeAccount();
+        Customer eric = bank.addCustomer("Eric");
+        eric.createAccount().deposit(200.0, "Deposit");
+
+        bank.addInterestPaymentToAllAccounts(0.10);
+
+        assertEquals(110.0, alex.getAccount(0).getBalance(), 0.01);
+        assertTrue(alex.getAccount(1).getIsClosed());
+        assertEquals(220.0, eric.getAccount(0).getBalance(), 0.01);
     }
 }
