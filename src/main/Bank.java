@@ -70,7 +70,7 @@ public class Bank {
         if (customer == null) {
             throw new IllegalArgumentException("Customer cannot be null");
         }
-        customer.getAccount(accountNumber).withdraw(amount);
+        customer.getAccount(accountNumber).withdraw(amount, "Fee");
     }
 
     public void addInterestPayment(Customer customer, int accountNumber, double percentage) {
@@ -83,7 +83,20 @@ public class Bank {
         BankAccount account = customer.getAccount(accountNumber);
         double interest = account.getBalance() * percentage;
         if (interest > 0) {
-            account.deposit(interest);
+            account.deposit(interest, "Interest");
+        }
+    }
+
+    public void addInterestPaymentToAllAccounts(double percentage) {
+        if (percentage < 0) {
+            throw new IllegalArgumentException("Interest percentage cannot be negative");
+        }
+        for (Customer customer : customers) {
+            for (int i = 0; i < customer.getNumberOfAccounts(); i++) {
+                if (!customer.getAccount(i).getIsClosed()) {
+                    addInterestPayment(customer, i, percentage);
+                }
+            }
         }
     }
 }

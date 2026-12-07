@@ -16,7 +16,7 @@ public class BankAccountTest {
     @Test
     public void testDeposit() {
         BankAccount testAccount = new BankAccount();
-        testAccount.deposit(50);
+        testAccount.deposit(50, "Deposit");
         assertEquals(50, testAccount.getBalance(), 0.01);
     }
 
@@ -24,7 +24,7 @@ public class BankAccountTest {
     public void testInvalidDeposit() {
         BankAccount testAccount = new BankAccount();
         try {
-            testAccount.deposit(-50);
+            testAccount.deposit(-50, "Deposit");
             fail();
         } catch (IllegalArgumentException e) {
             //do nothing, test passes
@@ -55,7 +55,7 @@ public class BankAccountTest {
         BankAccount testAccount = new BankAccount(); 
         testAccount.closeAccount(); 
         try {
-            testAccount.deposit(50); 
+            testAccount.deposit(50, "Deposit");
             fail(); 
         } catch (IllegalStateException e) {
             // do nothing, test passes
@@ -79,7 +79,7 @@ public class BankAccountTest {
         BankAccount testAccount1 = new BankAccount(); 
         BankAccount testAccount2 = new BankAccount(); 
 
-        testAccount1.deposit(50);
+        testAccount1.deposit(50, "Deposit");
         testAccount2.closeAccount();
         assertEquals(50, testAccount1.getBalance(), 0.01);
         assertFalse(testAccount1.getIsClosed());
@@ -97,8 +97,8 @@ public class BankAccountTest {
         BankAccount testAccount1 = new BankAccount(); 
         BankAccount testAccount2 = new BankAccount(); 
 
-        testAccount1.deposit(50);
-        testAccount2.deposit(120);
+        testAccount1.deposit(50, "Deposit");
+        testAccount2.deposit(120, "Deposit");
 
         assertEquals(50, testAccount1.getBalance(), 0.01); 
         assertEquals(120, testAccount2.getBalance(), 0.01); 
@@ -107,17 +107,17 @@ public class BankAccountTest {
     @Test
     public void testWithdraw() {
         BankAccount testAccount = new BankAccount();
-        testAccount.deposit(100);
-        testAccount.withdraw(50);
+        testAccount.deposit(100, "Deposit");
+        testAccount.withdraw(50, "Withdraw");
         assertEquals(50, testAccount.getBalance(), 0.01);
     }
 
     @Test
     public void testInvalidWithdraw() {
         BankAccount testAccount = new BankAccount();
-        testAccount.deposit(100);
+        testAccount.deposit(100, "Deposit");
         try {
-            testAccount.withdraw(150);
+            testAccount.withdraw(150, "Withdraw");
             fail();
         } catch (IllegalArgumentException e) {
             //do nothing, test passes
@@ -129,7 +129,7 @@ public class BankAccountTest {
         BankAccount testAccount = new BankAccount(); 
         testAccount.closeAccount(); 
         try {
-            testAccount.withdraw(150);
+            testAccount.withdraw(150, "Withdraw");
             fail();
         } catch (IllegalStateException e) {
             //do nothing, test passes
@@ -145,8 +145,8 @@ public class BankAccountTest {
     @Test
     public void testTransactionHistoryRecordsDepositAndWithdraw() {
         BankAccount testAccount = new BankAccount();
-        testAccount.deposit(100);
-        testAccount.withdraw(40);
+        testAccount.deposit(100, "Deposit");
+        testAccount.withdraw(40, "Withdraw");
 
         List<String> history = testAccount.getTransactionHistory();
         assertEquals(2, history.size());
@@ -157,7 +157,7 @@ public class BankAccountTest {
     @Test
     public void testTransactionHistoryShowsDateAndTime() {
         BankAccount testAccount = new BankAccount();
-        testAccount.deposit(100);
+        testAccount.deposit(100, "Deposit");
 
         String entry = testAccount.getTransactionHistory().get(0);
         assertTrue(entry.matches("\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} Deposit: 100.0"));
@@ -166,9 +166,9 @@ public class BankAccountTest {
     @Test
     public void testFailedWithdrawDoesNotRecordTransaction() {
         BankAccount testAccount = new BankAccount();
-        testAccount.deposit(50);
+        testAccount.deposit(50, "Deposit");
         try {
-            testAccount.withdraw(100);
+            testAccount.withdraw(100, "Withdraw");
             fail();
         } catch (IllegalArgumentException e) {
             // expected
@@ -193,20 +193,22 @@ public class BankAccountTest {
     public void testTransfer() {
         BankAccount fromAccount = new BankAccount();
         BankAccount toAccount = new BankAccount();
-        fromAccount.deposit(100);
-        toAccount.deposit(20);
+        fromAccount.deposit(100, "Deposit");
+        toAccount.deposit(20, "Deposit");
 
         fromAccount.transfer(toAccount, 40);
 
         assertEquals(60, fromAccount.getBalance(), 0.01);
         assertEquals(60, toAccount.getBalance(), 0.01);
+        assertTrue(fromAccount.getTransactionHistory().get(1).endsWith("Transfer Out: 40.0"));
+        assertTrue(toAccount.getTransactionHistory().get(1).endsWith("Transfer In: 40.0"));
     }
     
     @Test
     public void testTransferWithInsufficientFundsFails() {
         BankAccount fromAccount = new BankAccount();
         BankAccount toAccount = new BankAccount();
-        fromAccount.deposit(50);
+        fromAccount.deposit(50, "Deposit");
         try {
             fromAccount.transfer(toAccount, 75);
             fail();
@@ -221,7 +223,7 @@ public class BankAccountTest {
     public void testTransferFromClosedAccountFails() {
         BankAccount fromAccount = new BankAccount();
         BankAccount toAccount = new BankAccount();
-        fromAccount.deposit(100);
+        fromAccount.deposit(100, "Deposit");
         fromAccount.closeAccount();
         try {
             fromAccount.transfer(toAccount, 40);
@@ -236,7 +238,7 @@ public class BankAccountTest {
     public void testTransferToClosedAccountFails() {
         BankAccount fromAccount = new BankAccount();
         BankAccount toAccount = new BankAccount();
-        fromAccount.deposit(100);
+        fromAccount.deposit(100, "Deposit");
         toAccount.closeAccount();
         try {
             fromAccount.transfer(toAccount, 40);
