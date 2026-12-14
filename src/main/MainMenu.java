@@ -121,10 +121,12 @@ public class MainMenu {
 
     public void performDeposit() {
         userAccount.deposit(readAmount("How much would you like to deposit: "), "Deposit");
+        System.out.println("Your new balance is: $" + userAccount.getBalance());
     }
 
     public void performWithdraw() {
         userAccount.withdraw(readAmount("How much would you like to withdraw: "), "Withdraw");
+        System.out.println("Your new balance is: $" + userAccount.getBalance());
     }
 
     public void viewBalances() {
