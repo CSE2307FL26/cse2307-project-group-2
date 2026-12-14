@@ -5,8 +5,8 @@ import java.util.Scanner;
 
 public class MainMenu {
 
-    private static final int EXIT_SELECTION = 14;
-	private static final int MAX_SELECTION = 14;
+    private static final int EXIT_SELECTION = 15;
+	private static final int MAX_SELECTION = 15;
     private static final String SAVE_FILE = "bank.json";
 
 	private BankAccount userAccount;
@@ -41,7 +41,8 @@ public class MainMenu {
         System.out.println("11. Add interest to an account (administrator)");
         System.out.println("12. Create a user profile");
         System.out.println("13. Log in");
-        System.out.println("14. Exit the app");
+        System.out.println("14. Name this account");
+        System.out.println("15. Exit the app");
 
     }
 
@@ -103,6 +104,9 @@ public class MainMenu {
             case 13:
                 login();
                 break;
+            case 14:
+                nameAccount();
+                break;
         }
     }
 
@@ -134,10 +138,14 @@ public class MainMenu {
     public void viewBalances(Customer owner) {
         for (int i = 0; i < owner.getNumberOfAccounts(); i++) {
             BankAccount account = owner.getAccount(i);
+            String label = "Account " + (i + 1);
+            if (!account.getName().isEmpty()) {
+                label = label + " (" + account.getName() + ")";
+            }
             if (account.getIsClosed()) {
-                System.out.println("Account " + (i + 1) + ": closed");
+                System.out.println(label + ": closed");
             } else {
-                System.out.println("Account " + (i + 1) + ": $" + account.getBalance());
+                System.out.println(label + ": $" + account.getBalance());
             }
         }
     }
@@ -185,6 +193,13 @@ public class MainMenu {
     public void closeAccount() {
         userAccount.closeAccount();
         System.out.println("Account closed.");
+    }
+
+    public void nameAccount() {
+        System.out.print("Enter a name for this account: ");
+        String name = keyboardInput.next();
+        userAccount.setName(name);
+        System.out.println("Account named " + name + ".");
     }
 
     public void transferMoney() {

@@ -12,11 +12,13 @@ public class BankAccount {
     
     private double balance;
     private boolean isClosed;
+    private String name;
     private final List<String> transactionHistory;
 
     public BankAccount() {
         this.balance = 0; 
         this.isClosed = false;
+        this.name = "";
         this.transactionHistory = new ArrayList<>();
     }
 
@@ -53,6 +55,17 @@ public class BankAccount {
 
     public boolean getIsClosed() {
         return this.isClosed; 
+    }
+
+    public String getName() {
+        if (name == null) {
+            return "";
+        }
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public void withdraw(double amount, String transactionType) {
