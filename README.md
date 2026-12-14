@@ -30,10 +30,21 @@
 
 ## What user stories were completed this iteration?
 
+* Story 14: Administrator logs in with a separate administrator account (Eric)
+* Story 15: Date and time of each transaction in the transaction history (Eric)
+* Story 16: Fees and interest payments labeled as "Fee" and "Interest" in the transaction history (Alex)
+* Story 17: Add interest to every open account at once (Alex)
+* Story 18: See the new balance right after every deposit or withdrawal (Lucas)
+* Story 19: Give each account a name, like "Savings" (Lucas)
+
+We also moved the administrator options out of `MainMenu` into a separate `AdminMenu` class, with shared input code in `MenuHelper`.
+
+### Completed in iteration 2
+
 * Story 8: Collect fees from an account (Alex)
 * Story 9: Add an interest payment to an account (Alex)
-* Story 10: A bank customer should be able to create a user profile with a username and password (Lucas)
-* Story 11: A bank customer should be able to log in with their username and password and see only their own accounts (Lucas)
+* Story 10: Create a user profile with a username and password (Lucas)
+* Story 11: Log in with a username and password and see only your own accounts (Lucas)
 * Story 12: Administrator can view all customers and their account balances (Eric)
 * Story 13: Accounts, balances and transaction history are saved after closing the app (Eric)
 
@@ -48,17 +59,16 @@
 
 ## What user stories do you intend to complete next iteration?
 
-14. A bank administrator should be able to log in with a separate administrator account so that only administrators can see every customer's accounts. (Eric)
-15. A bank customer should be able to see the date and time of each transaction in their transaction history. (Eric)
-16. A bank customer should be able to see fees and interest payments labeled as "Fee" and "Interest" in their transaction history. (Alex)
-17. A bank administrator should be able to add interest to every open account at once. (Alex)
-18. A bank customer should be able to see their new balance right after every deposit or withdrawal. (Lucas)
-19. A bank customer should be able to give each of their accounts a name, like "Savings". (Lucas)
+None. All planned user stories are complete.
 
 ## Is there anything that you implemented but doesn't currently work?
 
-1. The administrator options (9, 10 and 11) are shown to everyone, because there is no administrator login yet (story 14).
-2. If `bank.json` is empty or edited by hand so it is no longer valid JSON, the app will not start. Delete `bank.json` to start over with a new account.
+1. If `bank.json` is empty or edited by hand so it is no longer valid JSON, the app will not start. Delete `bank.json` to start over with a new account.
+2. Changes made in the administrator menu are saved when the administrator logs out (option 5). If the app is closed another way while in the administrator menu, those changes are lost.
+
+## How do I log in as the administrator?
+
+Choose option 11 ("Log in") and enter username `admin` and password `admin123`. This opens the administrator menu.
 
 ## What commands are needed to compile and run your code from the command line?
 ```
