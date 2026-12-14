@@ -93,6 +93,29 @@ public class BankAccountTest {
     }
 
     @Test
+    public void testNewAccountHasEmptyName() {
+        BankAccount account = new BankAccount();
+        assertEquals("", account.getName());
+    }
+
+    @Test
+    public void testNameAccount() {
+        BankAccount account = new BankAccount();
+        account.setName("Savings");
+        assertEquals("Savings", account.getName());
+    }
+
+    @Test
+    public void testAccountsCanHaveDifferentNames() {
+        BankAccount checking = new BankAccount();
+        BankAccount savings = new BankAccount();
+        checking.setName("Checking");
+        savings.setName("Savings");
+        assertEquals("Checking", checking.getName());
+        assertEquals("Savings", savings.getName());
+    }
+
+    @Test
     public void testCheckBalanceForAnyAccountActivelyPossessed() {
         BankAccount testAccount1 = new BankAccount(); 
         BankAccount testAccount2 = new BankAccount(); 

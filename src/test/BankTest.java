@@ -69,6 +69,7 @@ public class BankTest {
         Customer eric = bank.addCustomer("Eric");
         eric.createAccount().deposit(50, "Deposit");
         eric.createAccount().closeAccount();
+        eric.getAccount(0).setName("Savings");
         bank.save(fileName);
 
         Customer loaded = Bank.load(fileName).getCustomer(0);
@@ -76,6 +77,7 @@ public class BankTest {
         assertEquals("Eric", loaded.getName());
         assertEquals(50, loaded.getAccount(0).getBalance(), 0.01);
         assertEquals(eric.getAccount(0).getTransactionHistory(), loaded.getAccount(0).getTransactionHistory());
+        assertEquals("Savings", loaded.getAccount(0).getName());
         assertTrue(loaded.getAccount(1).getIsClosed());
     }
 
