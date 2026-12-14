@@ -197,7 +197,8 @@ public class MainMenu {
 
     public void nameAccount() {
         System.out.print("Enter a name for this account: ");
-        String name = keyboardInput.next();
+        keyboardInput.nextLine();
+        String name = keyboardInput.nextLine().trim();
         userAccount.setName(name);
         System.out.println("Account named " + name + ".");
     }
