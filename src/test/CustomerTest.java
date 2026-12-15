@@ -31,8 +31,8 @@ public class CustomerTest {
 
         BankAccount firstAccount = firstCustomer.createAccount();
         BankAccount secondAccount = secondCustomer.createAccount();
-        firstAccount.deposit(50);
-        secondAccount.deposit(100);
+        firstAccount.deposit(50, "Deposit");
+        secondAccount.deposit(100, "Deposit");
 
         assertEquals(1, firstCustomer.getNumberOfAccounts());
         assertEquals(1, secondCustomer.getNumberOfAccounts());
